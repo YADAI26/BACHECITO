@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bachecito | Reporte Móvil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+        #map { height: 220px; width: 100%; border-radius: 2rem; z-index: 0; }
+        .card-principal { max-width: 400px; margin: 15px auto; background: white; border-radius: 3.5rem; padding: 25px; box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body class="p-2">
+
+    <div class="card-principal relative">
+        <div class="flex justify-between items-center mb-6">
+            <div class="flex items-center gap-2">
+                <div class="w-1.5 h-8 bg-blue-600 rounded-full"></div>
+                <h1 class="text-3xl font-black text-slate-800 italic tracking-tighter uppercase leading-none text-blue-900">Bachecito</h1>
+            </div>
+            
+            <button onclick="document.getElementById('modalLogin').classList.remove('hidden')" 
+                class="bg-slate-50 p-3 rounded-2xl border border-slate-100 active:scale-90 transition-all shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#1e40af" viewBox="0 0 16 16">
+                    <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+                </svg>
+            </button>
+        </div>
+
+        <div id="map"></div>
+
+        <form id="reporteForm" class="space-y-4 mt-6">
+            <select id="urgencia" class="w-full bg-slate-50 border-none rounded-2xl p-4 text-sm font-bold shadow-sm outline-none cursor-pointer text-slate-700">
+                <option value="Bajo">🟡 Nivel Leve</option>
+                <option value="Moderado" selected>🟠 Nivel Moderado</option>
+                <option value="Critico">🔴 Nivel Crítico</option>
+            </select>
+            <textarea id="descripcion" required class="w-full bg-slate-50 border-none rounded-2xl p-4 text-sm font-semibold outline-none shadow-sm resize-none" rows="2" placeholder="¿Qué tan grande es el bache?"></textarea>
+            <button type="submit" class="w-full bg-[#1e40af] text-white font-black py-5 rounded-[2rem] shadow-xl uppercase tracking-widest text-xs active:scale-95 transition-all">Enviar Reporte</button>
+        </form>
+    </div>
+
+    <div id="modalLogin" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[100] flex items-center justify-center p-6 text-center">
+        <div class="bg-white w-full max-w-xs rounded-[3rem] p-8 shadow-2xl animate-in fade-in zoom-in duration-300">
+            <h2 class="text-2xl font-black text-slate-800 italic mb-8 uppercase leading-none italic underline decoration-blue-500">Acceso Personal</h2>
+            
+            <form onsubmit="event.preventDefault(); window.location.href='index.html';" class="space-y-4">
+                <input type="text" placeholder="Usuario" required class="w-full bg-slate-50 border-none rounded-2xl p-4 text-sm font-bold shadow-inner outline-none">
+                <input type="password" placeholder="Contraseña" required class="w-full bg-slate-50 border-none rounded-2xl p-4 text-sm font-bold shadow-inner outline-none">
+                
+                <button type="submit" class="w-full bg-slate-900 text-white font-black py-5 rounded-2xl shadow-xl uppercase text-[11px] tracking-widest active:scale-95 transition-all">
+                    Entrar al Panel
+                </button>
+                <button type="button" onclick="document.getElementById('modalLogin').classList.add('hidden')" class="w-full text-slate-400 font-bold text-[10px] uppercase py-2">
+                    Cancelar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        const map = L.map('map', { zoomControl: false }).setView([17.0732, -96.7266], 15);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+        
+        document.getElementById('reporteForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert("¡Reporte ciudadano enviado con éxito!");
+            e.target.reset();
+        });
+        setTimeout(() => map.invalidateSize(), 500);
+    </script>
+</body>
+</html>
