@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Estilos extra para Leaflet para que no rompa el diseño */
+.leaflet-popup-content-wrapper {
+    border-radius: 1.5rem !important;
+    padding: 8px !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
+}
+
+.leaflet-popup-tip {
+    background: white !important;
+}
