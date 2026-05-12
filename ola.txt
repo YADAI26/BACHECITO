@@ -1,0 +1,33 @@
+<body>
+
+    <h1>Bienvenido a mi sitio</h1>
+    <div id="contenedor-del-mapa"></div>
+
+    <script>
+        async function cargarMapa() {
+            const response = await fetch('municipio_mapa.html');
+            const html = await response.text();
+            const contenedor = document.getElementById('contenedor-del-mapa');
+            contenedor.innerHTML = html;
+
+            const scripts = contenedor.querySelectorAll('script');
+            
+            // Separamos scripts externos de los internos
+            for (const script of scripts) {
+                await new Promise((resolve) => {
+                    const nuevoScript = document.createElement("script");
+                    if (script.src) {
+                        nuevoScript.src = script.src;
+                        nuevoScript.onload = resolve; // Espera a que cargue Leaflet
+                    } else {
+                        nuevoScript.innerHTML = script.innerHTML;
+                        resolve(); // El código interno se ejecuta al instante
+                    }
+                    document.body.appendChild(nuevoScript);
+                });
+            }
+        }
+
+        window.onload = cargarMapa;
+    </script>
+</body>

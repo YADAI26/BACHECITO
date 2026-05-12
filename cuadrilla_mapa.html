@@ -1,0 +1,90 @@
+<!-- Contenedor del Mapa -->
+<div class="max-w-5xl w-full mx-auto p-4">
+    <div id="map" class="h-[500px] w-full rounded-2xl shadow-2xl border-4 border-white overflow-hidden relative z-0">
+    </div>
+</div>
+
+<style>
+    #map {
+        width: 100%;
+    }
+
+    .leaflet-routing-container {
+        font-size: 0.8rem;
+        max-height: 150px;
+        overflow-y: auto;
+        background-color: white;
+    }
+</style>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+
+<script>
+    (function () {
+        // Inicialización del mapa
+        var map = L.map('map').setView([17.078713, -96.746303], 19);
+
+
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(function (pos) {
+                const miLat = pos.coords.latitude;
+                const miLng = pos.coords.longitude;
+                var punto2 = L.circleMarker([17.078046, -96.747979], {
+                    radius: 10,
+                    fillColor: "#eb8300",
+                    color: "#ffc378",
+                    weight: 4,
+                    opacity: 1,
+                    fillOpacity: 1
+                }).addTo(map);
+                var punto3 = L.circleMarker([17.078236, -96.747859], {
+                    radius: 10,
+                    fillColor: "#00c608",
+                    color: "#c2ffbc",
+                    weight: 4,
+                    opacity: 1,
+                    fillOpacity: 1
+                }).addTo(map);
+                var punto4 = L.circleMarker([17.078649, -96.747014], {
+                    radius: 10,
+                    fillColor: "#eb8300",
+                    color: "#ffc378",
+                    weight: 4,
+                    opacity: 1,
+                    fillOpacity: 1
+                }).addTo(map);
+                //var punto = L.marker([17.077344, -96.749519]).addTo(map);
+                
+                var punto = L.circleMarker([17.078415, -96.747204], {
+                    radius: 10,
+                    fillColor: "#ff0000",
+                    color: "#ff8888",
+                    weight: 4,
+                    opacity: 1,
+                    fillOpacity: 1
+                }).addTo(map);
+                
+                L.Routing.control({
+                    waypoints: [
+                        L.latLng(miLat, miLng),
+                        L.latLng(17.078415, -96.747204)
+                    ],
+                    language: 'es',
+                    lineOptions: {
+                        styles: [{ color: '#6366f1', weight: 4 }]
+                    },
+                    createMarker: function() { return null; } // Opcional: ocultar marcadores por defecto
+                }).addTo(map);
+
+
+
+                map.setView([miLat, miLng], 14);
+            }, function (err) {
+                console.warn("GPS no activado o permiso denegado.");
+            });
+        }
+    })();
+</script>

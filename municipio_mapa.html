@@ -1,0 +1,101 @@
+<div class="max-w-5xl w-full mx-auto p-4">
+
+    <div
+        id="map"
+        class="h-[220px] w-full rounded-[2.5rem] shadow-2xl border-4 border-white overflow-hidden relative z-0">
+    </div>
+
+</div>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+    (function () {
+
+        const map = L.map('map', {
+            zoomControl: false
+        }).setView([17.078713, -96.746303], 15);
+
+
+        L.tileLayer(
+            'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+            {
+                attribution: '© OpenStreetMap'
+            }
+        ).addTo(map);
+
+
+        const puntos = [
+
+            [17.077401, -96.749232, "#ff0000", "#ff8888"],
+            [17.078046, -96.747979, "#eb8300", "#ffc378"],
+            [17.077893, -96.748213, "#fffd00", "#fffe92"],
+            [17.077145, -96.750723, "#eb8300", "#ffc378"],
+            [17.078847, -96.748009, "#ff0000", "#ff8888"],
+            [17.079237, -96.747193, "#fffd00", "#fffe92"],
+            [17.077976, -96.751571, "#eb8300", "#ffc378"],
+            [17.079446, -96.744812, "#eb8300", "#ffc378"],
+            [17.079595, -96.748567, "#ff0000", "#ff8888"],  
+            [17.079595, -96.748567, "#fffd00", "#fffe92"],
+            [17.079859, -96.748754, "#eb8300", "#ffc378"],
+            [17.078728, -96.746448, "#000cff", "#9297ff"],
+            [17.078160, -96.752214, "#ff0000", "#ff8888"]
+
+        ];
+
+
+        puntos.forEach(p => {
+
+            L.circleMarker([p[0], p[1]], {
+
+                radius: 10,
+                fillColor: p[2],
+                color: p[3],
+                weight: 4,
+                opacity: 1,
+                fillOpacity: 1
+
+            }).addTo(map);
+
+        });
+
+
+        if (navigator.geolocation) {
+
+            navigator.geolocation.getCurrentPosition(
+
+                function (pos) {
+
+                    const miLat = pos.coords.latitude;
+                    const miLng = pos.coords.longitude;
+
+                    L.circleMarker([miLat, miLng], {
+
+                        radius: 10,
+                        fillColor: "#2563eb",
+                        color: "#93c5fd",
+                        weight: 4,
+                        opacity: 1,
+                        fillOpacity: 1
+
+                    }).addTo(map);
+
+                    map.setView([miLat, miLng], 16);
+
+                },
+
+                function () {
+
+                    console.warn("GPS no activado o permiso denegado.");
+
+                }
+
+            );
+        }
+
+    })();
+
+</script>
